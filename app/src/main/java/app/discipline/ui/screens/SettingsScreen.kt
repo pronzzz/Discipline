@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Fastfood
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.LocalCafe
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Straighten
@@ -47,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -205,6 +208,11 @@ fun SettingsScreen() {
             Group {
                 ListRow("About Discipline", summary = "Version ${BuildConfig.VERSION_NAME}", leading = { IconBadge(Icons.Rounded.Info, colors.textSecondary) },
                     onClick = { nav.push(Route.About) }, trailing = { Chevron() })
+                GroupDivider(76.dp)
+                val uriHandler = LocalUriHandler.current
+                ListRow("Buy me a coffee", summary = "Support Discipline's development", leading = { IconBadge(Icons.Rounded.LocalCafe, colors.calories) },
+                    onClick = { runCatching { uriHandler.openUri(COFFEE_URL) } },
+                    trailing = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, tint = colors.textTertiary) })
             }
         }
         item { Spacer(Modifier.height(12.dp)) }
@@ -246,6 +254,8 @@ fun SettingsScreen() {
         )
     }
 }
+
+private const val COFFEE_URL = "https://buymeacoffee.com/navz.co"
 
 @Composable
 fun Chevron() = Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = OneUi.colors.textTertiary)
