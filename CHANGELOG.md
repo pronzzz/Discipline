@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-28
+
+### New
+- **Buy me a coffee.** Settings has a new row under About Discipline that opens buymeacoffee.com/navz.co, if you'd like to support the app.
+
 ### Fixed
 - The update dialog continues on its own after you allow Discipline to install apps, instead of still showing "Allow installs".
 

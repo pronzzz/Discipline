@@ -27,8 +27,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // major * 10000 + minor * 100 + patch
-        versionCode = 10100
-        versionName = "1.1.0"
+        versionCode = 10101
+        versionName = "1.1.1"
         // ML Kit's native libraries are large; real phones are ARM, so x86 builds are left out.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
